@@ -274,6 +274,11 @@ static void draw_game() {
 
 
     glcd_outtextxy(40, 32, "Next:");
+    
+    // Xóa khu vực hiển thị khối Next trước khi vẽ khối mới
+    // Tọa độ: x từ 40 đến 84 (40+44), y từ 40 đến 48 (40+8)
+    clear_area(40, 40, 44, 8);
+    
     n = shapes[next_shape][0];
     for (r = 0; r < 4; r++) {
         for (c = 0; c < 4; c++) {
